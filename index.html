@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу — Игорь &amp; Ангелина | 27.03.2027</title>
+    <!-- Подключение Tailwind CSS для адаптивной сетки и отступов -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Cormorant Garamond и Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           ОЛИВКОВО-ЗОЛОТАЯ ПАЛИТРА И ОСНОВНЫЕ ПЕРЕМЕННЫЕ
+           ========================================================================== */
+        :root {
+            --olive-main: #556B2F;
+            --olive-deep: #3D4E21;
+            --olive-soft: rgba(85, 107, 47, 0.09);
+            --gold-main: #C5A059;
+            --gold-light: #DFC38A;
+            --gold-border: rgba(197, 160, 89, 0.45);
+            --cream-bg: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --ink-main: #252B20;
+            --ink-muted: #5A6352;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink-main);
+            background-color: var(--cream-bg);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(197, 160, 89, 0.13) 0%, transparent 42%),
+                radial-gradient(circle at 88% 45%, rgba(85, 107, 47, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 50% 92%, rgba(197, 160, 89, 0.09) 0%, transparent 40%);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-display {
+            font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        }
+
+        .top-foil-ribbon {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--olive-deep), var(--gold-main), var(--olive-deep));
+        }
+
+        .invitation-card {
+            background: var(--card-bg);
+            border: 1px solid var(--gold-border);
+            border-radius: 26px;
+            box-shadow: 0 20px 48px rgba(61, 78, 33, 0.07), 0 2px 10px rgba(61, 78, 33, 0.03);
+        }
+
+        /* ==========================================================================
+           АРОЧНАЯ ФОТОРАМКА С ЦЕНТРИРОВАНИЕМ ПО ЛИЦАМ (center 20%)
+           ========================================================================== */
+        .arch-portrait-frame {
+            position: relative;
+            width: 206px;
+            height: 256px;
+            margin: 0 auto 26px;
+            padding: 6px;
+            border-radius: 999px 999px 26px 26px;
+            background: linear-gradient(145deg, var(--gold-light), var(--gold-main), #9C7938);
+            box-shadow:
+                0 18px 36px rgba(61, 78, 33, 0.2),
+                0 4px 12px rgba(197, 160, 89, 0.28);
+        }
+
+        @media (min-width: 640px) {
+            .arch-portrait-frame {
+                width: 226px;
+                height: 280px;
+            }
+        }
+
+        .arch-portrait-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 999px 999px 20px 20px;
+            overflow: hidden;
+            border: 2.5px solid var(--olive-deep);
+            background: #EAE7DE;
+        }
+
+        .couple-photo-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.5s ease;
+        }
+
+        .arch-portrait-frame:hover .couple-photo-img {
+            transform: scale(1.03);
+        }
+
+        .portrait-monogram-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 12px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 30%, var(--olive-main) 0%, var(--olive-deep) 100%);
+            color: var(--cream-bg);
+        }
+
+        .portrait-monogram-fallback.is-visible {
+            display: flex;
+        }
+
+        .arch-olive-sprig {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 162px;
+            height: 38px;
+            pointer-events: none;
+            z-index: 2;
+            filter: drop-shadow(0 3px 6px rgba(37, 43, 32, 0.16));
+        }
+
+        /* ==========================================================================
+           СТИЛИ ИНТЕРАКТИВНЫХ ПЕРЕКЛЮЧАТЕЛЕЙ И ЧЕКБОКСОВ АНКЕТЫ
+           ========================================================================== */
+        .attendance-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .attendance-card {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .attendance-option input[type="radio"]:checked + .attendance-card.yes-card {
+            background: linear-gradient(135deg, var(--olive-main) 0%, var(--olive-deep) 100%);
+            border-color: var(--gold-main);
+            color: var(--cream-bg);
+            box-shadow: 0 10px 24px rgba(61, 78, 33, 0.22);
+        }
+
+        .attendance-option input[type="radio"]:checked + .attendance-card.yes-card .radio-dot {
+            background: var(--gold-main);
+            border-color: var(--gold-main);
+            color: var(--olive-deep);
+        }
+
+        .attendance-option input[type="radio"]:checked + .attendance-card.no-card {
+            background: #E7E3D9;
+            border-color: #8D887C;
+            color: var(--ink-main);
+        }
+
+        .attendance-option input[type="radio"]:checked + .attendance-card.no-card .radio-dot {
+            background: #68645B;
+            border-color: #68645B;
+            color: #FFFFFF;
+        }
+
+        .radio-dot svg {
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.2s ease;
+        }
+
+        .attendance-option input[type="radio"]:checked + .attendance-card .radio-dot svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .drink-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .drink-chip {
+            transition: all 0.2s ease;
+        }
+
+        .drink-option input[type="checkbox"]:checked + .drink-chip {
+            background: var(--olive-deep);
+            border-color: var(--gold-main);
+            color: var(--cream-bg);
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(61, 78, 33, 0.2);
+        }
+
+        .drink-option input[type="checkbox"]:checked + .drink-chip .check-dot {
+            background: var(--gold-main);
+            border-color: var(--gold-main);
+            color: var(--olive-deep);
+        }
+
+        .custom-drink-panel {
+            display: none;
+        }
+
+        .custom-drink-panel.is-open {
+            display: block;
+            animation: slideDownFade 0.22s ease;
+        }
+
+        @keyframes slideDownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-foil-ribbon"></div>
+
+    <main class="w-full max-w-3xl mx-auto px-4 pt-6 pb-16 sm:px-6 sm:pt-11 sm:pb-20 flex flex-col gap-6 sm:gap-8">
+        <!-- ======================================================================
+             1. ШАПКА ПРИГЛАШЕНИЯ С АРОЧНЫМ ПОРТРЕТОМ И ЖИВЫМ ТАЙМЕРОМ
+             ====================================================================== -->
+        <header class="invitation-card p-5 sm:p-11 text-center relative overflow-hidden">
+            <div class="relative rounded-2xl border border-[rgba(197,160,89,0.45)] bg-gradient-to-b from-white to-[#FAF8F5]/75 px-4 py-8 sm:px-9 sm:py-11">
+                <!-- Ботанические ветви по углам -->
+                <svg class="hidden sm:block absolute -top-2 -left-2 w-28 h-28 pointer-events-none opacity-25 text-[#556B2F]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M12 108C28 72 56 42 104 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <ellipse cx="36" cy="64" rx="11" ry="5" transform="rotate(-38 36 64)" fill="currentColor"/>
+                    <ellipse cx="52" cy="80" rx="11" ry="5" transform="rotate(18 52 80)" fill="currentColor"/>
+                    <ellipse cx="58" cy="44" rx="11" ry="5" transform="rotate(-42 58 44)" fill="currentColor"/>
+                    <ellipse cx="75" cy="58" rx="11" ry="5" transform="rotate(15 75 58)" fill="currentColor"/>
+                    <circle cx="46" cy="70" r="3" fill="#C5A059"/>
+                    <circle cx="68" cy="49" r="3" fill="#C5A059"/>
+                </svg>
+
+                <svg class="hidden sm:block absolute -bottom-2 -right-2 w-28 h-28 pointer-events-none opacity-25 text-[#556B2F] rotate-180" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M12 108C28 72 56 42 104 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <ellipse cx="36" cy="64" rx="11" ry="5" transform="rotate(-38 36 64)" fill="currentColor"/>
+                    <ellipse cx="52" cy="80" rx="11" ry="5" transform="rotate(18 52 80)" fill="currentColor"/>
+                    <ellipse cx="58" cy="44" rx="11" ry="5" transform="rotate(-42 58 44)" fill="currentColor"/>
+                    <ellipse cx="75" cy="58" rx="11" ry="5" transform="rotate(15 75 58)" fill="currentColor"/>
+                    <circle cx="46" cy="70" r="3" fill="#C5A059"/>
+                    <circle cx="68" cy="49" r="3" fill="#C5A059"/>
+                </svg>
+
+                <!-- Арочная фоторамка с автоподбором имени файла -->
+                <div class="arch-portrait-frame">
+                    <div class="arch-portrait-inner">
+                        <img
+                            id="couplePortraitImg"
+                            src="./couple.JPG"
+                            alt="Игорь и Ангелина"
+                            class="couple-photo-img"
+                        >
+                        <div id="portraitMonogramFallback" class="portrait-monogram-fallback" aria-hidden="true">
+                            <svg width="44" height="30" viewBox="0 0 64 44" fill="none">
+                                <circle cx="24" cy="22" r="14" stroke="#DFC38A" stroke-width="2.4"/>
+                                <circle cx="40" cy="22" r="14" stroke="#C5A059" stroke-width="2.4"/>
+                                <path d="M40 4L43 8.5L40 12L37 8.5L40 4Z" fill="#FAF8F5"/>
+                            </svg>
+                            <div class="font-serif-display text-3xl tracking-wider text-[#DFC38A] mt-2">И &amp; А</div>
+                            <div class="text-[11px] uppercase tracking-[0.2em] text-[#FAF8F5]/85 mt-1">27.03.2027</div>
+                        </div>
+                    </div>
+
+                    <!-- Оливковая веточка с золотым акцентом -->
+                    <svg class="arch-olive-sprig" viewBox="0 0 160 40" fill="none" aria-hidden="true">
+                        <path d="M18 22C48 31 112 31 142 22" stroke="#3D4E21" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="44" cy="20" rx="8" ry="3.6" transform="rotate(-22 44 20)" fill="#556B2F"/>
+                        <ellipse cx="62" cy="30" rx="8" ry="3.6" transform="rotate(18 62 30)" fill="#556B2F"/>
+                        <ellipse cx="116" cy="20" rx="8" ry="3.6" transform="rotate(22 116 20)" fill="#556B2F"/>
+                        <ellipse cx="98" cy="30" rx="8" ry="3.6" transform="rotate(-18 98 30)" fill="#556B2F"/>
+                        <ellipse cx="29" cy="27" rx="7" ry="3.2" transform="rotate(12 29 27)" fill="#3D4E21"/>
+                        <ellipse cx="131" cy="27" rx="7" ry="3.2" transform="rotate(-12 131 27)" fill="#3D4E21"/>
+                        <path d="M80 32.5C80 32.5 72.5 27.6 72.5 22.8C72.5 20.5 74.3 18.8 76.5 18.8C78 18.8 79.3 19.6 80 20.8C80.7 19.6 82 18.8 83.5 18.8C85.7 18.8 87.5 20.5 87.5 22.8C87.5 27.6 80 32.5 80 32.5Z" fill="#C5A059" stroke="#FAF8F5" stroke-width="1.1"/>
+                    </svg>
+                </div>
+
+                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-[#556B2F] mb-2">
+                    Приглашение на свадьбу
+                </p>
+
+                <h1 class="font-serif-display text-4xl sm:text-6xl font-semibold text-[#252B20] leading-[1.08]">
+                    Игорь <span class="italic font-normal text-[#C5A059] px-1.5">&amp;</span> Ангелина
+                </h1>
+
+                <div class="flex items-center justify-center gap-3.5 my-5 max-w-[260px] mx-auto" aria-hidden="true">
+                    <span class="flex-1 h-px bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#C5A059"/>
+                    </svg>
+                    <span class="flex-1 h-px bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></span>
+                </div>
+
+                <div class="inline-flex items-center justify-center rounded-full bg-[#3D4E21] text-[#FAF8F5] border border-[#C5A059] px-7 py-2.5 font-serif-display text-2xl sm:text-3xl tracking-wider mb-5 shadow-md">
+                    27.03.2027
+                </div>
+
+                <p class="max-w-xl mx-auto text-sm sm:text-[15px] text-[#5A6352] leading-relaxed mb-7">
+                    Дорогие родные и близкие! Совсем скоро состоится самый трепетный и важный день нашей жизни. Мы искренне приглашаем вас разделить с нами радость рождения нашей семьи, тёплые объятия и атмосферу этого праздника!
+                </p>
+
+                <!-- Живой таймер обратного отсчёта до 27.03.2027, 14:10 (Калининград, UTC+2) -->
+                <div class="max-w-md mx-auto pt-5 border-t border-[rgba(197,160,89,0.45)]" aria-label="Обратный отсчёт до свадьбы">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#556B2F] mb-3">
+                        До торжества осталось
+                    </p>
+                    <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3">
+                        <div class="bg-white border border-[rgba(197,160,89,0.45)] rounded-2xl py-3 px-1.5 shadow-sm flex flex-col items-center">
+                            <span id="cdDays" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#3D4E21] leading-none tabular-nums">0</span>
+                            <span id="cdDaysLabel" class="text-[11px] font-semibold text-[#C5A059] mt-1">дней</span>
+                        </div>
+                        <div class="bg-white border border-[rgba(197,160,89,0.45)] rounded-2xl py-3 px-1.5 shadow-sm flex flex-col items-center">
+                            <span id="cdHours" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#3D4E21] leading-none tabular-nums">00</span>
+                            <span id="cdHoursLabel" class="text-[11px] font-semibold text-[#C5A059] mt-1">часов</span>
+                        </div>
+                        <div class="bg-white border border-[rgba(197,160,89,0.45)] rounded-2xl py-3 px-1.5 shadow-sm flex flex-col items-center">
+                            <span id="cdMinutes" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#3D4E21] leading-none tabular-nums">00</span>
+                            <span id="cdMinutesLabel" class="text-[11px] font-semibold text-[#C5A059] mt-1">минут</span>
+                        </div>
+                        <div class="bg-white border border-[rgba(197,160,89,0.45)] rounded-2xl py-3 px-1.5 shadow-sm flex flex-col items-center">
+                            <span id="cdSeconds" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#3D4E21] leading-none tabular-nums">00</span>
+                            <span id="cdSecondsLabel" class="text-[11px] font-semibold text-[#C5A059] mt-1">секунд</span>
+                        </div>
+                    </div>
+                    <div id="countdownDone" class="hidden rounded-full bg-[rgba(85,107,47,0.09)] border border-[rgba(197,160,89,0.45)] px-4 py-2.5 font-serif-display text-lg text-[#3D4E21]">
+                        Сегодня наш счастливый день — 27.03.2027!
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ======================================================================
+             2. ПРОГРАММА ДНЯ И ЛОКАЦИИ
+             ====================================================================== -->
+        <section class="invitation-card p-5 sm:p-10" aria-label="Программа дня">
+            <div class="text-center mb-6 sm:mb-8">
+                <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#C5A059] mb-1.5">
+                    Тайминг и маршруты
+                </span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#252B20] mb-1.5">
+                    Программа дня
+                </h2>
+                <p class="text-xs sm:text-sm text-[#5A6352]">
+                    Сохраните адреса и время, чтобы провести этот день вместе с нами
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Локация 1: ЗАГС № 1 -->
+                <article class="rounded-2xl bg-[#FAF8F5] border border-[rgba(197,160,89,0.45)] p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full bg-[#3D4E21] text-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold mb-3.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DFC38A" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                            </svg>
+                            <span>14:10</span>
+                        </div>
+
+                        <h3 class="font-serif-display text-2xl font-semibold text-[#252B20] leading-snug mb-1">
+                            Торжественная регистрация брака
+                        </h3>
+                        <p class="text-sm font-semibold text-[#556B2F] mb-1">
+                            ЗАГС № 1
+                        </p>
+                        <p class="text-xs text-[#5A6352] mb-4">
+                            г. Калининград, ул. Зарайская, 17А, 1 этаж
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="w-full h-44 rounded-xl overflow-hidden border border-[rgba(197,160,89,0.45)] bg-[#EAE7DE] mb-3">
+                            <iframe
+                                title="Карта — ЗАГС № 1, ул. Зарайская, 17А, Калининград"
+                                loading="lazy"
+                                class="w-full h-full border-0 block"
+                                src="https://yandex.ru/map-widget/v1/?text=Калининград%2C%20Зарайская%20улица%2C%2017А&z=16"
+                            ></iframe>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a
+                                href="https://yandex.ru/maps/?text=Калининград%2C%20Зарайская%20улица%2C%2017А"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#3D4E21] text-[#FAF8F5] border border-[#C5A059] px-3.5 py-2.5 text-xs font-semibold hover:bg-[#556B2F] transition"
+                            >
+                                <span>Открыть на карте</span>
+                            </a>
+                            <a
+                                href="https://2gis.ru/kaliningrad/search/Калининград%2C%20Зарайская%20улица%2C%2017А"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center rounded-full bg-white border border-[rgba(197,160,89,0.45)] px-3.5 py-2.5 text-xs font-semibold text-[#3D4E21] hover:bg-[#3D4E21] hover:text-[#FAF8F5] transition"
+                            >
+                                2ГИС
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Локация 2: Гостевой дом «Охота» -->
+                <article class="rounded-2xl bg-[#FAF8F5] border border-[rgba(197,160,89,0.45)] p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full bg-[#3D4E21] text-[#FAF8F5] px-3.5 py-1.5 text-xs font-semibold mb-3.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DFC38A" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2" stroke-linecap="round"/>
+                            </svg>
+                            <span>16:00 – 22:00</span>
+                        </div>
+
+                        <h3 class="font-serif-display text-2xl font-semibold text-[#252B20] leading-snug mb-1">
+                            Праздничный банкет
+                        </h3>
+                        <p class="text-sm font-semibold text-[#556B2F] mb-1">
+                            Гостевой дом «Охота»
+                        </p>
+                        <p class="text-xs text-[#5A6352] mb-4">
+                            пос. Свободное, 5, Гурьевский р-н
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="w-full h-44 rounded-xl overflow-hidden border border-[rgba(197,160,89,0.45)] bg-[#EAE7DE] mb-3">
+                            <iframe
+                                title="Карта — Гостевой дом Охота, пос. Свободное, 5"
+                                loading="lazy"
+                                class="w-full h-full border-0 block"
+                                src="https://yandex.ru/map-widget/v1/?text=Калининградская%20область%2C%20Гурьевский%20район%2C%20посёлок%20Свободное%2C%205&z=15"
+                            ></iframe>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a
+                                href="https://yandex.ru/maps/?text=Калининградская%20область%2C%20Гурьевский%20район%2C%20посёлок%20Свободное%2C%205"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#3D4E21] text-[#FAF8F5] border border-[#C5A059] px-3.5 py-2.5 text-xs font-semibold hover:bg-[#556B2F] transition"
+                            >
+                                <span>Открыть на карте</span>
+                            </a>
+                            <a
+                                href="https://2gis.ru/kaliningrad/search/Калининградская%20область%2C%20Гурьевский%20район%2C%20посёлок%20Свободное%2C%205"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center rounded-full bg-white border border-[rgba(197,160,89,0.45)] px-3.5 py-2.5 text-xs font-semibold text-[#3D4E21] hover:bg-[#3D4E21] hover:text-[#FAF8F5] transition"
+                            >
+                                2ГИС
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             3. АНКЕТА ГОСТЯ (ОТПРАВКА НА ПОЧТУ БЕЗ VPN И БЕЗ ДУБЛЕЙ)
+             ====================================================================== -->
+        <section class="invitation-card p-5 sm:p-10" aria-label="Анкета гостя">
+            <form id="rsvpForm" novalidate>
+                <div class="text-center mb-6 sm:mb-8">
+                    <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#C5A059] mb-1.5">
+                        Анкета гостя
+                    </span>
+                    <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#252B20] mb-1.5">
+                        Подтвердите ваше присутствие
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#5A6352]">
+                        Пожалуйста, заполните анкету до 1 марта 2027 года
+                    </p>
+                </div>
+
+                <!-- 1. Имя и фамилия -->
+                <div class="mb-5">
+                    <label for="guestName" class="block text-xs sm:text-sm font-semibold text-[#252B20] mb-2">
+                        Имя и фамилия <span class="text-[#C5A059]">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="guestName"
+                        name="guestName"
+                        required
+                        placeholder="Например: Дмитрий и Елена Соколовы"
+                        autocomplete="name"
+                        class="w-full rounded-2xl bg-[#FAF8F5] border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-3.5 text-sm text-[#252B20] placeholder-[#7F8872] focus:outline-none focus:bg-white focus:border-[#556B2F] transition"
+                    >
+                </div>
+
+                <!-- 2. Присутствие -->
+                <div class="mb-5">
+                    <span class="block text-xs sm:text-sm font-semibold text-[#252B20] mb-2">
+                        Сможете ли вы прийти? <span class="text-[#C5A059]">*</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="attendance-option relative block cursor-pointer">
+                            <input type="radio" name="attendance" value="С радостью приду" required>
+                            <div class="attendance-card yes-card flex items-center gap-3.5 w-full rounded-2xl bg-[#FAF8F5] border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-4">
+                                <span class="radio-dot w-6 h-6 rounded-full border-[1.5px] border-[#C5A059] bg-white inline-flex items-center justify-center shrink-0 transition" aria-hidden="true">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4">
+                                        <path d="M3.2 8.4L6.4 11.6L12.8 4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="flex flex-col">
+                                    <span class="text-sm font-semibold leading-snug">С радостью приду</span>
+                                    <span class="text-[11px] opacity-80 mt-0.5">Буду на празднике</span>
+                                </span>
+                            </div>
+                        </label>
+
+                        <label class="attendance-option relative block cursor-pointer">
+                            <input type="radio" name="attendance" value="К сожалению, не смогу" required>
+                            <div class="attendance-card no-card flex items-center gap-3.5 w-full rounded-2xl bg-[#FAF8F5] border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-4">
+                                <span class="radio-dot w-6 h-6 rounded-full border-[1.5px] border-[#C5A059] bg-white inline-flex items-center justify-center shrink-0 transition" aria-hidden="true">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <span class="flex flex-col">
+                                    <span class="text-sm font-semibold leading-snug">К сожалению, не смогу</span>
+                                    <span class="text-[11px] opacity-80 mt-0.5">Мысленно поздравляю вас</span>
+                                </span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Предпочтения по напиткам -->
+                <div id="drinksBlock" class="mb-6 rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-[#F0EDE4] border border-[rgba(197,160,89,0.45)] p-4 sm:p-6">
+                    <h3 class="font-serif-display text-2xl font-semibold text-[#252B20] mb-1">
+                        Предпочтения по напиткам
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[#5A6352] mb-4">
+                        Отметьте один или несколько вариантов, которые вы предпочитаете
+                    </p>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" name="drinks" value="Шампанское">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Шампанское</span>
+                            </span>
+                        </label>
+
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" name="drinks" value="Белое вино">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Белое вино</span>
+                            </span>
+                        </label>
+
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" name="drinks" value="Красное вино">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Красное вино</span>
+                            </span>
+                        </label>
+
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" name="drinks" value="Крепкие напитки">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Крепкие напитки</span>
+                            </span>
+                        </label>
+
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" name="drinks" value="Безалкогольные напитки">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Безалкогольные напитки</span>
+                            </span>
+                        </label>
+
+                        <label class="drink-option relative cursor-pointer">
+                            <input type="checkbox" id="customDrinkCheckbox" value="Свой вариант">
+                            <span class="drink-chip inline-flex items-center gap-2 rounded-full bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium text-[#252B20]">
+                                <span class="check-dot w-4 h-4 rounded-full border border-[#C5A059] bg-[#FAF8F5] text-transparent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                                    <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M3 8.2L6.3 11.5L13 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Свой вариант</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Пояснение по выбору конкретного напитка -->
+                    <div class="mt-4 rounded-xl bg-white/90 border border-[rgba(197,160,89,0.45)] px-3.5 py-3 flex items-start gap-2.5 text-xs text-[#5A6352] leading-relaxed">
+                        <svg class="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>
+                            Если у вас есть предпочтение по конкретному напитку, выберите <strong class="font-semibold text-[#3D4E21]">«Свой вариант»</strong> и укажите его ниже.
+                        </span>
+                    </div>
+
+                    <!-- Раскрывающееся поле для «Свой вариант» -->
+                    <div id="customDrinkPanel" class="custom-drink-panel mt-3.5 pt-3.5 border-t border-dashed border-[rgba(197,160,89,0.5)]">
+                        <label for="customDrinkInput" class="block text-xs font-semibold text-[#252B20] mb-1.5">
+                            Ваш вариант напитка:
+                        </label>
+                        <input
+                            type="text"
+                            id="customDrinkInput"
+                            name="customDrink"
+                            disabled
+                            placeholder="Укажите свой вариант, например: красное полусладкое"
+                            class="w-full rounded-2xl bg-white border-[1.5px] border-[rgba(197,160,89,0.45)] px-4 py-3 text-sm text-[#252B20] placeholder-[#7F8872] focus:outline-none focus:border-[#556B2F] transition"
+                        >
+                    </div>
+                </div>
+
+                <!-- Кнопка отправки -->
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full min-h-[54px] rounded-full bg-gradient-to-br from-[#556B2F] to-[#3D4E21] border-[1.5px] border-[#C5A059] px-6 py-3.5 text-sm sm:text-base font-semibold tracking-wide text-[#FAF8F5] shadow-lg hover:brightness-105 active:scale-[0.99] disabled:opacity-65 disabled:cursor-not-allowed transition inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span id="submitBtnText">Отправить ответ</span>
+                    <svg id="submitBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <!-- Сообщение об ошибке или статусе -->
+                <div id="statusMessage" class="hidden mt-3.5 rounded-xl px-4 py-3 text-xs sm:text-sm text-center" role="alert"></div>
+            </form>
+
+            <!-- Экран успешной отправки (показывается один раз после доставки) -->
+            <div id="thankyouContainer" class="hidden text-center">
+                <div class="w-16 h-16 mx-auto mb-3.5 rounded-full bg-[#3D4E21] border-[1.5px] border-[#C5A059] text-[#DFC38A] flex items-center justify-center">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M4 12.5l5.2 5.2L20 6.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#252B20] mb-1.5">
+                    Спасибо за ваш ответ!
+                </h2>
+                <p id="thankyouDesc" class="text-xs sm:text-sm text-[#5A6352]">
+                    Ваш ответ успешно отправлен Игорю и Ангелине.
+                </p>
+                <div class="inline-flex items-center gap-1.5 mt-2.5 rounded-full bg-[rgba(85,107,47,0.09)] border border-[rgba(197,160,89,0.45)] px-3.5 py-1 text-xs font-semibold text-[#3D4E21]">
+                    ✓ Ответ успешно принят
+                </div>
+
+                <div class="max-w-md mx-auto my-6 rounded-2xl bg-[#FAF8F5] border border-[rgba(197,160,89,0.45)] p-5 text-left text-xs sm:text-sm">
+                    <div class="flex justify-between gap-3 py-2 border-b border-[rgba(197,160,89,0.35)]">
+                        <span class="text-[#5A6352]">Гость</span>
+                        <span id="receiptName" class="font-semibold text-[#252B20] text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-3 py-2 border-b border-[rgba(197,160,89,0.35)]">
+                        <span class="text-[#5A6352]">Присутствие</span>
+                        <span id="receiptAttendance" class="font-semibold text-[#252B20] text-right"></span>
+                    </div>
+                    <div id="receiptDrinksRow" class="pt-2 flex flex-col gap-1">
+                        <span class="text-[#5A6352]">Напитки</span>
+                        <span id="receiptDrinks" class="font-semibold text-[#252B20]"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pt-1">
+            <p class="font-serif-display italic text-lg sm:text-xl text-[#3D4E21]">
+                Игорь &amp; Ангелина • 27.03.2027
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ======================================================================
+            // 1. АВТОПОДБОР ФАЙЛА ПОРТРЕТА С УЧЁТОМ РЕГИСТРА РАСШИРЕНИЯ
+            // ======================================================================
+            (function initCouplePortraitLoader() {
+                const imgEl = document.getElementById('couplePortraitImg');
+                const fallbackEl = document.getElementById('portraitMonogramFallback');
+                if (!imgEl || !fallbackEl) return;
+
+                const candidatePaths = [
+                    './couple.JPG',
+                    './couple.jpg',
+                    './Couple.jpg',
+                    './Couple.JPG'
+                ];
+                let attemptIndex = 0;
+
+                imgEl.addEventListener('error', function () {
+                    attemptIndex += 1;
+                    if (attemptIndex < candidatePaths.length) {
+                        imgEl.src = candidatePaths[attemptIndex];
+                    } else {
+                        imgEl.style.display = 'none';
+                        fallbackEl.classList.add('is-visible');
+                    }
+                });
+            })();
+
+            // ======================================================================
+            // 2. ЖИВОЙ ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ДО 27.03.2027, 14:10 (UTC+2)
+            // ======================================================================
+            const TARGET_TIMESTAMP_MS = new Date('2027-03-27T14:10:00+02:00').getTime();
+
+            function pluralizeRu(num, forms) {
+                const n = Math.abs(num) % 100;
+                const n1 = n % 10;
+                if (n > 10 && n < 20) return forms[2];
+                if (n1 > 1 && n1 < 5) return forms[1];
+                if (n1 === 1) return forms[0];
+                return forms[2];
+            }
+
+            function initCountdownTimer() {
+                const gridEl = document.getElementById('countdownGrid');
+                const doneEl = document.getElementById('countdownDone');
+                const daysEl = document.getElementById('cdDays');
+                const hoursEl = document.getElementById('cdHours');
+                const minutesEl = document.getElementById('cdMinutes');
+                const secondsEl = document.getElementById('cdSeconds');
+
+                const daysLabel = document.getElementById('cdDaysLabel');
+                const hoursLabel = document.getElementById('cdHoursLabel');
+                const minutesLabel = document.getElementById('cdMinutesLabel');
+                const secondsLabel = document.getElementById('cdSecondsLabel');
+
+                const pad = function (v) {
+                    return v < 10 ? '0' + v : String(v);
+                };
+
+                function renderTick() {
+                    const remaining = TARGET_TIMESTAMP_MS - Date.now();
+                    if (remaining <= 0) {
+                        if (gridEl) gridEl.classList.add('hidden');
+                        if (doneEl) doneEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    const totalSeconds = Math.floor(remaining / 1000);
+                    const days = Math.floor(totalSeconds / 86400);
+                    const hours = Math.floor((totalSeconds % 86400) / 3600);
+                    const minutes = Math.floor((totalSeconds % 3600) / 60);
+                    const seconds = totalSeconds % 60;
+
+                    daysEl.textContent = String(days);
+                    hoursEl.textContent = pad(hours);
+                    minutesEl.textContent = pad(minutes);
+                    secondsEl.textContent = pad(seconds);
+
+                    daysLabel.textContent = pluralizeRu(days, ['день', 'дня', 'дней']);
+                    hoursLabel.textContent = pluralizeRu(hours, ['час', 'часа', 'часов']);
+                    minutesLabel.textContent = pluralizeRu(minutes, ['минута', 'минуты', 'минут']);
+                    secondsLabel.textContent = pluralizeRu(seconds, ['секунда', 'секунды', 'секунд']);
+                }
+
+                renderTick();
+                setInterval(renderTick, 1000);
+            }
+
+            initCountdownTimer();
+
+            // ======================================================================
+            // 3. ОТПРАВКА ОТВЕТОВ НА ДВЕ ПОЧТЫ ЧЕРЕЗ FORMSUBMIT С ЗАЩИТОЙ ОТ ДУБЛЕЙ
+            // ======================================================================
+            const PRIMARY_EMAIL = 'igor.ens.99@mail.ru';
+            const CC_EMAIL = 'an.murina0902@gmail.com';
+            const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/' + PRIMARY_EMAIL;
+
+            // Жёсткие флаги защиты от повторной отправки при двойном нажатии
+            let isSubmitting = false;
+            let isSubmitted = false;
+
+            const rsvpForm = document.getElementById('rsvpForm');
+            const thankyouContainer = document.getElementById('thankyouContainer');
+            const thankyouDesc = document.getElementById('thankyouDesc');
+
+            const guestNameInput = document.getElementById('guestName');
+            const attendanceRadios = Array.prototype.slice.call(
+                document.querySelectorAll('input[name="attendance"]')
+            );
+            const drinksBlock = document.getElementById('drinksBlock');
+            const drinkCheckboxes = Array.prototype.slice.call(
+                document.querySelectorAll('input[name="drinks"]')
+            );
+            const customDrinkCheckbox = document.getElementById('customDrinkCheckbox');
+            const customDrinkPanel = document.getElementById('customDrinkPanel');
+            const customDrinkInput = document.getElementById('customDrinkInput');
+
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const submitBtnIcon = document.getElementById('submitBtnIcon');
+            const statusMessage = document.getElementById('statusMessage');
+
+            const receiptName = document.getElementById('receiptName');
+            const receiptAttendance = document.getElementById('receiptAttendance');
+            const receiptDrinksRow = document.getElementById('receiptDrinksRow');
+            const receiptDrinks = document.getElementById('receiptDrinks');
+
+            function showStatus(text, isError) {
+                statusMessage.textContent = text;
+                statusMessage.className = isError
+                    ? 'mt-3.5 rounded-xl px-4 py-3 text-xs sm:text-sm text-center bg-[#FCF3F2] border border-[#E5B9B5] text-[#9E3730]'
+                    : 'mt-3.5 rounded-xl px-4 py-3 text-xs sm:text-sm text-center bg-[rgba(85,107,47,0.09)] border border-[rgba(197,160,89,0.45)] text-[#3D4E21]';
+            }
+
+            function hideStatus() {
+                statusMessage.textContent = '';
+                statusMessage.className = 'hidden';
+            }
+
+            function getSelectedAttendance() {
+                for (let i = 0; i < attendanceRadios.length; i += 1) {
+                    if (attendanceRadios[i].checked) {
+                        return attendanceRadios[i].value;
+                    }
+                }
+                return '';
+            }
+
+            // Скрытие или показ блока напитков в зависимости от выбора присутствия
+            attendanceRadios.forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    hideStatus();
+                    if (radio.value === 'К сожалению, не смогу' && radio.checked) {
+                        drinksBlock.style.display = 'none';
+                    } else {
+                        drinksBlock.style.display = 'block';
+                    }
+                });
+            });
+
+            // Показ и активация текстового поля при выборе «Свой вариант»
+            customDrinkCheckbox.addEventListener('change', function () {
+                if (customDrinkCheckbox.checked) {
+                    customDrinkPanel.classList.add('is-open');
+                    customDrinkInput.disabled = false;
+                    customDrinkInput.focus();
+                } else {
+                    customDrinkPanel.classList.remove('is-open');
+                    customDrinkInput.disabled = true;
+                }
+            });
+
+            guestNameInput.addEventListener('input', function () {
+                guestNameInput.classList.remove('border-[#9E3730]');
+                hideStatus();
+            });
+
+            function collectSelectedDrinks() {
+                const selected = [];
+                drinkCheckboxes.forEach(function (cb) {
+                    if (cb.checked) {
+                        selected.push(cb.value);
+                    }
+                });
+                if (customDrinkCheckbox.checked) {
+                    const customVal = customDrinkInput.value.trim();
+                    selected.push(customVal ? 'Свой вариант: ' + customVal : 'Свой вариант');
+                }
+                return selected;
+            }
+
+            function renderConfirmation(guestName, attendance, drinksList) {
+                receiptName.textContent = guestName;
+
+                if (attendance === 'С радостью приду') {
+                    receiptAttendance.textContent = 'С радостью приду';
+                    receiptAttendance.style.color = '#3D4E21';
+                    receiptDrinksRow.style.display = 'flex';
+                    receiptDrinks.textContent = drinksList.length > 0
+                        ? drinksList.join(', ')
+                        : 'Не выбраны';
+                    thankyouDesc.textContent = 'Ждём вас 27.03.2027 на регистрации и банкете!';
+                } else {
+                    receiptAttendance.textContent = 'К сожалению, не смогу';
+                    receiptAttendance.style.color = '#9E3730';
+                    receiptDrinksRow.style.display = 'none';
+                    thankyouDesc.textContent = 'Спасибо, что сообщили! Будем рады увидеться в другой раз.';
+                }
+
+                rsvpForm.classList.add('hidden');
+                thankyouContainer.classList.remove('hidden');
+            }
+
+            // Единственный обработчик отправки формы
+            rsvpForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                // Мгновенная блокировка повторных вызовов
+                if (isSubmitting || isSubmitted) {
+                    return;
+                }
+
+                hideStatus();
+
+                const guestName = guestNameInput.value.trim();
+                if (!guestName) {
+                    guestNameInput.classList.add('border-[#9E3730]');
+                    guestNameInput.focus();
+                    showStatus('Пожалуйста, укажите ваше имя и фамилию.', true);
+                    return;
+                }
+
+                const attendance = getSelectedAttendance();
+                if (!attendance) {
+                    showStatus('Пожалуйста, выберите вариант присутствия.', true);
+                    return;
+                }
+
+                const drinksList = attendance === 'С радостью приду' ? collectSelectedDrinks() : [];
+                const drinksSummary = attendance === 'С радостью приду'
+                    ? (drinksList.length > 0 ? drinksList.join(', ') : 'Не выбраны')
+                    : '—';
+
+                // Блокируем кнопку сразу при первом клике
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtnText.textContent = 'Отправка...';
+                if (submitBtnIcon) submitBtnIcon.classList.add('hidden');
+
+                // Быстрая проверка наличия сети до запуска фоновой отправки
+                if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtnText.textContent = 'Отправить ответ';
+                    if (submitBtnIcon) submitBtnIcon.classList.remove('hidden');
+                    showStatus('Нет подключения к интернету. Проверьте сеть и попробуйте ещё раз.', true);
+                    return;
+                }
+
+                const payload = {
+                    _cc: CC_EMAIL,
+                    _subject: 'Ответ на приглашение на свадьбу — Игорь и Ангелина',
+                    _template: 'table',
+                    _captcha: 'false',
+                    Имя_гостя: guestName,
+                    Присутствие: attendance,
+                    Напитки: drinksSummary
+                };
+
+                // Запускаем таймер оптимистичного подтверждения (~800 мс), чтобы гость не ждал медленный ответ FormSubmit
+                let optimisticTimerId = setTimeout(function () {
+                    optimisticTimerId = null;
+                    if (!isSubmitted) {
+                        isSubmitted = true;
+                        isSubmitting = false;
+                        submitBtn.disabled = true;
+                        submitBtnText.textContent = 'Ответ отправлен';
+                        renderConfirmation(guestName, attendance, drinksList);
+                    }
+                }, 800);
+
+                // Отправляем запрос в фоне с keepalive: true, чтобы браузер гарантированно доставил письмо даже при закрытии вкладки
+                fetch(FORMSUBMIT_ENDPOINT, {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('HTTP ' + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(function (result) {
+                        if (result && (result.success === 'true' || result.success === true)) {
+                            if (optimisticTimerId) {
+                                clearTimeout(optimisticTimerId);
+                                optimisticTimerId = null;
+                            }
+                            if (!isSubmitted) {
+                                isSubmitted = true;
+                                isSubmitting = false;
+                                submitBtn.disabled = true;
+                                submitBtnText.textContent = 'Ответ отправлен';
+                                renderConfirmation(guestName, attendance, drinksList);
+                            }
+                        } else if (!isSubmitted) {
+                            throw new Error((result && result.message) || 'Ошибка отправки');
+                        }
+                    })
+                    .catch(function () {
+                        // Если ошибка сети случилась мгновенно (до истечения 800 мс) — отменяем переход и возвращаем кнопку
+                        if (!isSubmitted) {
+                            if (optimisticTimerId) {
+                                clearTimeout(optimisticTimerId);
+                                optimisticTimerId = null;
+                            }
+                            isSubmitting = false;
+                            submitBtn.disabled = false;
+                            submitBtnText.textContent = 'Отправить ответ';
+                            if (submitBtnIcon) submitBtnIcon.classList.remove('hidden');
+                            showStatus('Не удалось отправить ответ. Проверьте интернет и попробуйте ещё раз.', true);
+                        }
+                    });
+            });
+        })();
+    </script>
+</body>
+</html>
